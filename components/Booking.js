@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CLOSED_DAY, LAST_START_HOUR, OPEN_HOUR, VAT_RATE, WHATSAPP_NUMBER, naira, services } from "@/lib/studio";
 
-const stepNames = ["Session", "Extras", "Date and details", "Review"];
+const stepNames = ["Your session", "Extras", "Your details", "Review"];
 const slots = Array.from({ length: LAST_START_HOUR - OPEN_HOUR + 1 }, (_, i) => OPEN_HOUR + i);
 const slotLabel = (h) => `${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}`;
 const toDateInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -48,15 +48,15 @@ export default function Booking() {
   const total = subtotal + vat;
 
   const dateError = !date
-    ? "Choose a date."
+    ? "Please choose a date."
     : date < minDate
-      ? "Choose a date from tomorrow."
+      ? "Please choose a date from tomorrow."
       : new Date(`${date}T00:00`).getDay() === CLOSED_DAY
         ? "The studio is closed on Sundays. Choose another day."
         : "";
-  const hourError = hour === null ? "Choose a start time." : "";
-  const nameError = name.trim().length < 2 ? "Enter your name." : "";
-  const phoneError = /^\+?\d{10,15}$/.test(phone.replace(/[\s-]/g, "")) ? "" : "Enter a phone number with 10 to 15 digits.";
+  const hourError = hour === null ? "Please choose a start time." : "";
+  const nameError = name.trim().length < 2 ? "Please enter your name." : "";
+  const phoneError = /^\+?\d{10,15}$/.test(phone.replace(/[\s-]/g, "")) ? "" : "Please enter a valid phone number (10 to 15 digits).";
   const detailsOk = !dateError && !hourError && !nameError && !phoneError;
 
   const chooseService = (id) => {
@@ -123,7 +123,7 @@ export default function Booking() {
         {step === 0 && (
           <div>
             <fieldset>
-              <legend className="font-serif text-3xl md:text-4xl">What are you booking?</legend>
+              <legend className="font-serif text-3xl md:text-4xl">What would you like to book?</legend>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {services.map((s) => (
                   <label key={s.id} className="block cursor-pointer">
@@ -139,7 +139,7 @@ export default function Booking() {
 
             {service && (
               <fieldset className="mt-12">
-                <legend className="font-serif text-3xl md:text-4xl">Choose a package</legend>
+                <legend className="font-serif text-3xl md:text-4xl">Choose your package</legend>
                 <p className="mt-3 text-muted">{service.note}</p>
                 <div className="mt-6 grid gap-3">
                   {service.packages.map((p) => (
@@ -162,7 +162,7 @@ export default function Booking() {
 
         {step === 1 && service && (
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl">Any extras?</h2>
+            <h2 className="font-serif text-3xl md:text-4xl">Make it yours.</h2>
 
             {service.people && (
               <div className="mt-8">
@@ -206,14 +206,14 @@ export default function Booking() {
                 })}
               </ul>
             ) : (
-              <p className="mt-6 max-w-md text-muted">There are no priced extras for this session. Video editing is priced after a conversation with the studio.</p>
+              <p className="mt-6 max-w-md text-muted">There aren't any priced extras for this session. Ask us on WhatsApp if you'd like to know more about additional options.</p>
             )}
           </div>
         )}
 
         {step === 2 && (
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl">When, and who is booking?</h2>
+            <h2 className="font-serif text-3xl md:text-4xl">When would you like to come in?</h2>
 
             <div className="mt-8 max-w-sm">
               <label htmlFor="date" className="block font-medium">
@@ -254,13 +254,13 @@ export default function Booking() {
                 <p className="mt-1 min-h-5 text-sm text-red-700">{tried ? phoneError : ""}</p>
               </div>
             </div>
-            <p className="mt-2 text-sm text-muted">Studio hours are 9:00 AM to 6:00 PM, Monday to Saturday. The studio confirms your exact slot on WhatsApp.</p>
+            <p className="mt-2 text-sm text-muted">We're open 9:00 AM to 6:00 PM, Monday to Saturday. We'll confirm your preferred time on WhatsApp.</p>
           </div>
         )}
 
         {step === 3 && pkg && (
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl">Check and send</h2>
+            <h2 className="font-serif text-3xl md:text-4xl">Here's your booking</h2>
             <dl className="mt-8 border-t border-line">
               {[
                 ["Session", `${service.name}, ${pkg.label}`],
@@ -278,10 +278,10 @@ export default function Booking() {
                 ))}
             </dl>
             <p className="mt-8 max-w-lg text-muted">
-              Payment validates your booking, and the studio replies on WhatsApp with how to pay. Rescheduling costs half the booking fee.
+              Payment is required to validate your booking. We'll reply on WhatsApp with the payment details. If you need to reschedule, the fee is 50% of your initial booking fee.
             </p>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-book mt-8 w-full sm:w-auto">
-              Send on WhatsApp
+              Send booking request on WhatsApp
             </a>
           </div>
         )}
@@ -303,7 +303,7 @@ export default function Booking() {
       <aside className="h-fit border border-line bg-white p-6 md:p-8 lg:sticky lg:top-28" aria-label="Booking summary">
         <h2 className="font-sans text-xs uppercase tracking-[0.18em] text-muted">Your booking</h2>
         {lines.length === 0 ? (
-          <p className="mt-6 text-muted">Choose a session to see the price.</p>
+          <p className="mt-6 text-muted">Choose a session to see your total.</p>
         ) : (
           <>
             <ul className="mt-6 space-y-3">

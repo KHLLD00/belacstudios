@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <img src="/img/belac-logo.png" alt="Belac Studios" width="64" height="64" className="h-16 w-16" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-paper/70">
-            Photography, videography, studio rental and podcast hosting in Garki, Abuja.
+            We capture moments and make them last a lifetime! Photography, studio rental and podcast hosting in Garki, Abuja.
           </p>
         </div>
         <FooterCol title="Studio">

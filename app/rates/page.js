@@ -6,8 +6,8 @@ export const metadata = { title: "Rates | Belac Studios" };
 export default function Rates() {
   return (
     <div className="wrap py-16 md:py-24">
-      <h1 className="text-5xl md:text-8xl">Rates</h1>
-      <p className="mt-6 max-w-lg text-lg text-muted">Every price below excludes 7.5% VAT.</p>
+      <h1 className="text-5xl md:text-8xl">Find the right package for you.</h1>
+      <p className="mt-6 max-w-lg text-lg text-muted">Take a look at what's included, compare your options and find a package that suits your plans. All prices exclude 7.5% VAT.</p>
 
       <div className="mt-16 border-t border-ink">
         {services.map((s) => (
@@ -16,7 +16,7 @@ export default function Rates() {
               <h2 className="text-4xl md:text-5xl">{s.name}</h2>
               <p className="mt-4 max-w-xs text-muted">{s.note}</p>
               <Link href={`/book/?service=${s.id}`} className="btn btn-book mt-8">
-                Book this
+                Book this package
               </Link>
             </div>
             <div>
@@ -33,7 +33,7 @@ export default function Rates() {
               </ul>
               {s.addons.length > 0 && (
                 <>
-                  <h3 className="mt-10 font-sans text-xs uppercase tracking-[0.18em] text-muted">Extras</h3>
+                  <h3 className="mt-10 font-sans text-xs uppercase tracking-[0.18em] text-muted">Extras you can add</h3>
                   <ul className="mt-3">
                     {s.addons.map((a) => (
                       <li key={a.id} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
