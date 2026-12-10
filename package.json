@@ -10,7 +10,7 @@
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
-    "next": "15.1.6",
+    "next": "15.1.11",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
