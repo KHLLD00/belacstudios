@@ -19,11 +19,11 @@ export default function Home() {
             <span className="price text-ink">₦65,000</span> for 30 minutes.
           </p>
           <div className="enter mt-9 flex flex-wrap gap-3" style={{ "--i": 3 }}>
-            <Link href="/book/" className="btn btn-book">
-              Book a session
+            <Link href="#sessions" className="btn btn-book">
+              Explore our services
             </Link>
             <Link href="/rates/" className="btn btn-line">
-              See the rates
+              View our rates
             </Link>
           </div>
         </div>
