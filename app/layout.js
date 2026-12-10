@@ -3,9 +3,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Belac Studios | Photography studio in Garki, Abuja",
+  title: "Belac Studios | Photography & Creative Studio in Garki, Abuja",
   description:
-    "Portrait, family and kids photography, studio rental and podcast hosting in Garki, Abuja. See the rates and book a session.",
+    "We capture moments and make them last a lifetime. Explore photography sessions, studio rental and podcast hosting at Belac Studios in Garki, Abuja.",
 };
 
 export default function RootLayout({ children }) {

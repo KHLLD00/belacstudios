@@ -3,34 +3,27 @@ import Gallery from "@/components/Gallery";
 import StudioVideo from "@/components/StudioVideo";
 import { naira, services } from "@/lib/studio";
 
-const steps = [
-  { n: "01", title: "Choose a session", text: "Pick the session and the extras you want. Your total is worked out as you go." },
-  { n: "02", title: "Send it on WhatsApp", text: "Your request goes to the studio with the date and time you would like." },
-  { n: "03", title: "Pay to confirm", text: "Payment validates your booking. Rescheduling costs half the booking fee." },
-  { n: "04", title: "Choose your images", text: "Delivery takes 2 to 3 days after you make your selection." },
-];
-
 export default function Home() {
   return (
     <>
       <section className="wrap grid min-h-[calc(100svh-4.5rem)] items-end gap-6 pb-10 md:grid-cols-2 md:items-center md:pb-0">
         <div className="order-2 md:order-1 md:pb-16">
           <p className="enter text-sm uppercase tracking-[0.2em] text-muted" style={{ "--i": 0 }}>
-            Garki, Abuja
+            PHOTOGRAPHY & CREATIVE STUDIO · GARKI, ABUJA
           </p>
           <h1 className="enter mt-5 text-[clamp(2.9rem,7vw,6.25rem)] leading-[0.98]" style={{ "--i": 1 }}>
-            Photography studio in Garki, Abuja
+            Let's make something worth remembering.
           </h1>
           <p className="enter mt-7 max-w-md text-lg leading-relaxed text-muted" style={{ "--i": 2 }}>
-            Portraits, family and kids sessions, studio rental and podcast hosting. Portrait sessions start at{" "}
+            From portraits and family sessions to studio rental and podcast hosting, there's room for your ideas at Belac Studios. Portrait sessions start at{" "}
             <span className="price text-ink">₦65,000</span> for 30 minutes.
           </p>
           <div className="enter mt-9 flex flex-wrap gap-3" style={{ "--i": 3 }}>
-            <Link href="/book/" className="btn btn-book">
-              Book a session
+            <Link href="#sessions" className="btn btn-book">
+              Explore our services
             </Link>
             <Link href="/rates/" className="btn btn-line">
-              See the rates
+              View our rates
             </Link>
           </div>
         </div>
@@ -58,7 +51,9 @@ export default function Home() {
           />
         </div>
         <div>
-          <h2 className="text-4xl md:text-6xl">Sessions and studio hire</h2>
+          <h2 className="text-4xl md:text-6xl">A space for your ideas, your moments and everything in between.</h2>
+          <p className="mt-5 max-w-xl text-muted">Belac Studios brings photography and creative studio experiences together under one roof. From capturing special moments to giving your next project a place to take shape, we're here to make it happen.</p>
+          <p className="mt-4 text-sm tracking-wide">We capture moments and make them last a lifetime!</p>
           <ul className="mt-12 border-t border-line">
             {services.map((s) => (
               <li key={s.id} className="border-b border-line">
@@ -88,38 +83,25 @@ export default function Home() {
         <div className="wrap grid items-center gap-12 md:grid-cols-2 md:gap-24">
           <StudioVideo />
           <div>
-            <h2 className="text-4xl md:text-6xl">A bright studio you can hire</h2>
+            <h2 className="text-4xl md:text-6xl">Bring your ideas. We've got the space.</h2>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
-              Backdrops to choose from, lights, props and the cane chair you have seen in the photos. Hire it by the hour or for a full day, with or without our cameras.
+              A dedicated creative space with backdrops, lighting and props, ready for your next shoot or creative project. Hire it by the hour or for a full day, with or without our cameras.
             </p>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
               Studio rental starts at <span className="price text-ink">₦30,000</span> an hour.
             </p>
             <Link href="/rates/#rental" className="btn btn-line mt-9">
-              Studio rental rates
+              View studio rental rates
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="wrap py-24 md:py-32">
-        <h2 className="text-4xl md:text-6xl">How booking works</h2>
-        <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
-          {steps.map((s) => (
-            <li key={s.n} className="border-t border-ink pt-6">
-              <span className="font-serif text-5xl">{s.n}</span>
-              <h3 className="mt-6 font-sans text-lg font-medium tracking-normal">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className="bg-ink text-paper">
         <div className="wrap grid items-center gap-10 py-20 md:grid-cols-2 md:py-28">
           <div>
-            <h2 className="text-4xl md:text-6xl">Ready for your session?</h2>
-            <p className="mt-6 max-w-md text-lg text-paper/70">Choose a session, add your extras and send the request in a minute.</p>
+            <h2 className="text-4xl md:text-6xl">We'd love to have you here.</h2>
+            <p className="mt-6 max-w-md text-lg text-paper/70">Found something you like? Take a look at our services and let's get your next session on the calendar.</p>
             <Link href="/book/" className="btn btn-book mt-9">
               Book a session
             </Link>
